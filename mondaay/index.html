@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mondaay: still sounds like you</title>
+<meta name="description" content="Write it rough, right where you chat. Mondaay fixes the message in its own field and keeps your voice.">
+<link rel="canonical" href="https://heysher.com/mondaay/">
+<link rel="icon" type="image/svg+xml" href="icon.svg"><link rel="apple-touch-icon" href="icon-180.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mondaay"><meta property="og:url" content="https://heysher.com/mondaay/">
+<meta property="og:title" content="Mondaay: still sounds like you"><meta property="og:description" content="Write it rough, right where you chat. Mondaay fixes the message in its own field and keeps your voice.">
+<meta property="og:image" content="https://heysher.com/mondaay/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@400..500&family=Geist:wght@400..600&display=swap">
+<script>try{if(localStorage.getItem('look')==='night')document.documentElement.dataset.look='night'}catch{}</script>
+<style>
+/* Tokens: Figma, "Mondaay brand" variables, Day and Night */
+:root{color-scheme:light; /* day first; the switch in the navigation sets data-look="night" */
+--bg:light-dark(#fff,#131215);--paper:light-dark(#fff,#232127);--page:light-dark(#efecf5,#1b191f);--text:light-dark(#25212b,#f3f1f6);--quiet:light-dark(#6b6576,#a9a3b3);
+--line:light-dark(#e6e3ec,#38343e);--field:light-dark(#f4f2f8,#302d35);--tile:light-dark(#f7f6f9,#2b282f);--picked:light-dark(#fff,#4a4551);
+--soft:light-dark(#ece3fd,#3d3450);--onsoft:light-dark(#3b2569,#dccbfd);--pen:light-dark(#8a50db,#c3a2fb);
+--lilac:#c3a2fb;--onlilac:#3b2569;--ink:#25212b;--dusk:light-dark(#25212b,#473a68);--violet:light-dark(#ece3fd,#473a68);--stroke:light-dark(#25212b,#7b679d);--hush:light-dark(#a98ae0,#7b679d);--bar:light-dark(#fff,#322d3c);--knob:light-dark(#f4f2f8,#4b4459);
+--serif:Bitter,"Roboto Slab",Rockwell,Georgia,serif;--sans:Geist,"Helvetica Neue",Arial,sans-serif;
+--shadow:0 1px 2px #2a1f4714,0 18px 48px #2a1f4726;--in:max(20px,calc((100% - 1240px)/2))}
+:root[data-look=night]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:104px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.53 var(--sans);letter-spacing:-.01em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure,ul,dl,dd{margin:0;padding:0}ul{list-style:none}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.035em;line-height:1;text-wrap:balance}p{text-wrap:pretty}
+a{color:inherit}button,input{font:inherit;letter-spacing:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:2px solid var(--pen);outline-offset:3px}
+svg{display:block;overflow:visible}.p{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.quiet{color:var(--quiet)}
+.wrap{padding-inline:var(--in)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:99px;background:var(--lilac);color:var(--onlilac);font-weight:500;text-decoration:none;white-space:nowrap;transition:transform .2s}
+.btn.dark{background:var(--ink);color:#fff}@media(hover:hover){.btn:hover{transform:translateY(-1px)}}
+.soon{display:inline-block;font:500 14px/1 var(--sans);letter-spacing:-.01em;padding:8px 12px;border-radius:99px;background:var(--soft);color:var(--onsoft);white-space:nowrap}
+
+/* Navigation */
+nav{position:fixed;z-index:20;top:12px;left:max(12px,calc((100vw - 1300px)/2));right:max(12px,calc((100vw - 1300px)/2));height:64px;padding:0 9px 0 24px;display:flex;align-items:center;gap:28px;background:var(--bar);border:1px solid var(--line);border-radius:99px;box-shadow:0 6px 24px #2a1f4712}
+nav a{text-decoration:none}nav .word{width:122px;margin-right:auto;padding-top:4px}nav .btn{min-height:46px;padding:0 20px;font-size:16px}
+nav .l{font-size:16px;padding:12px 0}@media(hover:hover){nav .l:hover{color:var(--pen)}}
+.mode{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--knob);margin-right:-18px}.mode svg{width:23px;height:23px}@media(hover:hover){.mode:hover{color:var(--pen)}}
+.mode .sun,[data-look=night] .mode .moon{display:none}[data-look=night] .mode .sun{display:block}
+@media(max-width:860px){nav .l{display:none}nav{padding-left:20px;gap:18px}nav .word{width:102px}.mode{margin-right:-10px}}@media(max-width:380px){nav .btn{padding:0 14px}nav{gap:12px;padding-left:16px}.mode{margin-right:-6px}}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);min-height:min(900px,100svh)}
+.say{padding:140px 72px 64px max(20px,calc((100vw - 1240px)/2));align-self:center}
+h1 .you{display:inline-block;width:1.89em;height:1.04em;vertical-align:-.49em;margin-left:.02em}
+.say .lead{margin:clamp(30px,3.4vw,48px) 0 34px;max-width:27em}
+.say small{display:block;margin-top:18px;font-size:15px;color:var(--quiet)}
+.stage{position:relative;background:var(--lilac);color:var(--ink);display:grid;align-items:center;padding:112px 40px 56px 0}
+.lines{position:absolute;inset:0;overflow:hidden;color:var(--stroke)}.pic.ink .lines{color:var(--lilac)}.pic.soft .lines{color:var(--pen)}.post .lines{color:var(--ink)}.write .lines{color:var(--hush)}.lines svg{width:100%;height:100%}
+.win{position:relative;background:var(--paper);color:var(--text);border-radius:26px;box-shadow:var(--shadow);padding:22px 26px 26px}
+.dots{display:flex;gap:9px}.dots i{width:11px;height:11px;border-radius:50%;background:var(--line)}
+#demo{margin-left:-76px;width:min(100% + 76px,600px)}#demo .name{margin:20px 0 18px}
+.msg{display:flex;align-items:flex-end;gap:10px}.bub{background:var(--field);border-radius:20px 20px 20px 6px;padding:11px 16px;font-size:16px;line-height:1.4}
+.bub.me{background:var(--soft);color:var(--text);border-radius:20px 20px 6px 20px;margin-left:auto;max-width:86%}
+.ava{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--soft);color:var(--onsoft);font:500 16px/1 var(--serif)}.ava svg{width:100%;height:100%}
+#thread{min-height:128px;display:grid;gap:10px;align-content:start}
+.box{border:1px solid var(--line);border-radius:18px;padding:16px 16px 12px;display:grid;gap:14px}
+#draft{font-size:18px;line-height:1.5;min-height:81px;transition:opacity .25s}#draft.dim{opacity:.4}
+u{text-decoration-color:var(--pen);text-decoration-thickness:1.5px;text-underline-offset:5px;text-decoration-skip-ink:none}
+.row{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-height:48px}.row>span:first-child{margin-right:auto;font-size:15px;color:var(--quiet)}
+.ia{display:inline-block;width:1.62em;height:.715em;vertical-align:-.04em;margin:0 .06em}
+.aab{display:grid;place-items:center;width:62px;height:44px;border-radius:99px;background:var(--lilac);color:#120d1a}.aab svg{width:32px}
+.aab.go{animation:nudge 1.6s ease-in-out infinite}@keyframes nudge{50%{box-shadow:0 0 0 7px #c3a2fb4d}}
+.round{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--field);color:var(--quiet)}.round svg{width:18px}.round.on{background:var(--text);color:var(--bg)}
+.pill{display:flex;align-items:center;gap:6px;width:100%;padding:4px;border:1px solid var(--line);border-radius:99px;background:var(--paper);box-shadow:0 6px 20px #2a1f471f}
+.pill .ava{border-radius:50%}.pill em{flex:1;font-style:normal;font-size:15px;color:var(--quiet);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:4px}
+.chip{flex:none;min-height:36px;padding:0 13px;border-radius:99px;background:var(--field);font-size:15px;white-space:nowrap}.chip[aria-pressed=true],.chip.on{background:var(--soft);color:var(--onsoft)}
+.pill .round{width:38px;height:38px}.pill .undo{background:none;width:30px;color:var(--text)}.pill .ok,.ok{background:var(--lilac);color:var(--onlilac)}
+.writes path{stroke-dasharray:1;animation:write 1.7s cubic-bezier(.4,0,.4,1) infinite}@keyframes write{0%{stroke-dashoffset:1}76%,100%{stroke-dashoffset:0}}
+
+/* Three facts */
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 48px;padding-block:clamp(64px,8vw,112px)}
+.facts li{display:flex;gap:20px;align-items:center;border-top:1px solid var(--line);padding-top:24px}.facts li>svg{flex:none;width:50px;height:50px}.facts b{font-weight:500}
+
+/* Moments */
+.moments{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:64px clamp(32px,6vw,96px);padding-block:clamp(48px,6vw,96px) clamp(80px,10vw,150px)}
+.moments>h2{grid-column:2}
+.steps{position:sticky;top:120px;align-self:start;display:grid;gap:16px;width:200px;font-size:16px}
+.steps a{text-decoration:none;color:var(--quiet);padding-bottom:12px;border-bottom:2px solid var(--line);transition:color .2s,border-color .2s}.steps a.on{color:var(--text);border-color:var(--text)}
+.cards{display:grid;gap:clamp(72px,8vw,112px)}.cards p{margin:12px 0 26px;max-width:33em}
+.pic{position:relative;overflow:hidden;border-radius:20px;background:var(--lilac);color:var(--ink);min-height:440px}
+.pic.ink{background:var(--dusk);color:var(--lilac)}.pic.soft{background:var(--violet);color:var(--pen)}
+.crop{margin:46px 46px 58px;padding:30px 34px 62px;border-radius:28px}
+.crop .name{margin-bottom:20px}.crop .was{color:var(--quiet);margin-bottom:14px}
+.keys{position:absolute;right:26px;bottom:26px;display:flex;gap:8px;font:500 21px/30px var(--sans);letter-spacing:-.01em;color:var(--bg)}.keys kbd{font:inherit;display:grid;place-items:center;width:62px;height:62px;border-radius:16px;background:var(--text);box-shadow:0 10px 24px #2a1f4740}
+.talk{position:relative;display:grid;gap:18px;padding:44px clamp(20px,4vw,44px)}.talk .bub{font-size:18px;color:var(--text);background:var(--paper);max-width:26em;padding:15px 20px}
+.card{background:var(--paper);color:var(--text);border-radius:28px;box-shadow:var(--shadow);padding:24px}.card .rel{font-size:15px;color:var(--quiet);margin:2px 0 14px}.card .mean{font-size:20px;line-height:1.45}
+.ask{display:flex;align-items:center;margin-top:20px;background:var(--field);border-radius:99px;padding:5px 5px 5px 18px;font-size:16px;color:var(--quiet)}.ask span:first-child{margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.person{position:relative;width:min(100% - 40px,430px);margin:40px auto}.person dl{margin-top:10px;font-size:16px}.person dl div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}.person dt{color:var(--quiet)}.person dl div:last-child{border:0}
+.fact{background:var(--tile);border-radius:18px;padding:16px;margin-top:8px;min-height:128px}.fact p{margin:0;font-size:15px}.fact .q{color:var(--quiet)}.fact div{display:flex;gap:8px;margin-top:12px}
+.sm{min-height:44px;padding:0 18px;border-radius:99px;font-weight:500;font-size:16px}.sm.y{background:var(--lilac);color:var(--onlilac)}
+
+/* Change anything */
+.change{background:var(--lilac);color:var(--ink);display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:48px;align-items:center;padding-block:clamp(72px,9vw,136px)}
+.change .lead{margin-top:30px;max-width:24em}
+.change .card{padding:clamp(22px,3vw,38px);color:var(--text)}#out{font-size:clamp(21px,2.1vw,29px);line-height:1.42;min-height:5.7em;margin:14px 0 22px;transition:opacity .2s}
+#asks{display:flex;flex-wrap:wrap;gap:8px}#asks .chip{min-height:44px;padding:0 17px;font-size:16px}
+.typed{display:flex;align-items:center;gap:12px;background:var(--field);border-radius:99px;padding:6px 6px 6px 20px;margin-bottom:14px;font-size:17px}#ask{margin-right:auto}
+
+/* Name story */
+.story{background:var(--ink);color:#fff;padding-block:clamp(84px,11vw,168px)}
+.hello{position:relative;width:min(100%,1040px)}.hello>svg{width:100%}
+.auto{position:absolute;left:1%;top:calc(100% + 4px);display:inline-flex;align-items:center;gap:14px;min-height:48px;padding:0 8px 0 20px;border-radius:14px;background:#fff;color:#25212b;font-size:18px;box-shadow:0 12px 32px #0006;transition:opacity .25s,transform .25s}
+.auto span:last-child{display:grid;place-items:center;width:34px;height:34px;color:#6b6576}.auto svg{width:14px}.auto[hidden]{display:inline-flex;opacity:0;transform:translateY(-8px);pointer-events:none}
+.tell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 72px;margin-top:clamp(120px,12vw,168px)}
+.tell blockquote{margin:0;text-wrap:balance}.tell cite{display:block;margin-top:22px;font:400 16px/1.4 var(--sans);letter-spacing:-.01em;color:#a9a3b3}.tell .lead{color:#dcd8e2;align-self:end}
+
+/* Features */
+.feat{padding-block:clamp(84px,10vw,150px) 0}.feat>h2{margin-bottom:clamp(64px,8vw,120px)}
+.f{border-top:1px solid var(--line);padding-top:24px;margin-bottom:clamp(80px,9vw,136px)}
+.top{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:16px 40px;margin-bottom:32px}
+.apps{padding:clamp(28px,5vw,72px) 0;display:grid;gap:18px;min-height:0}
+.app{position:relative;display:grid;grid-template-columns:150px minmax(0,1fr) auto;align-items:center;gap:20px;background:var(--paper);color:var(--text);border-radius:22px;box-shadow:0 12px 34px #2a1f4724;padding:14px 16px 14px 26px;min-height:78px;font-size:19px}
+.app b{font:400 22px/1.2 var(--serif);letter-spacing:-.024em}.apps>:nth-child(2){margin:0 26% 0 5%}.apps>:nth-child(3){margin:0 8% 0 20%}.apps>:nth-child(4){margin:0 17% 0 9%}.apps>:nth-child(5){margin:0 4% 0 28%}
+.two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px}.two .pic{min-height:520px}
+.read{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:center;padding:clamp(20px,3.4vw,48px)}
+.read .card .name{margin-bottom:14px}.seg{display:flex;background:var(--field);border-radius:99px;padding:4px;margin-bottom:18px}.seg button{flex:1;min-height:42px;border-radius:99px;font-size:15px;color:var(--quiet)}.seg [aria-pressed=true]{background:var(--picked);color:var(--text);box-shadow:0 1px 4px #2a1f4724}
+#depth{display:grid;gap:12px;font-size:16px;min-height:178px;align-content:start}#depth dt{color:var(--quiet);font-size:15px}
+.strip{display:grid;gap:7px;align-self:stretch;align-content:center}.strip i{height:13px;border-radius:7px;background:#ffffff1f;transition:background .35s}.strip i.on{background:var(--lilac)}
+.letters{display:grid;align-content:center;justify-items:center;gap:26px;padding:28px 24px}.letters .ava{width:min(74%,230px);height:auto;aspect-ratio:1;border-radius:27%;background:#fff;color:var(--onlilac);font-size:90px}
+.letters label{width:100%;font-size:15px;text-align:center}.letters input{display:block;width:100%;height:52px;margin-top:8px;border:0;border-radius:99px;background:#fff;color:#25212b;text-align:center;font-size:18px;padding:0 18px}
+
+/* Privacy */
+.priv{padding-bottom:clamp(84px,10vw,150px)}.priv li{display:grid;grid-template-columns:64px minmax(0,1.35fr) minmax(0,1fr);gap:12px 28px;align-items:center;border-top:1px solid var(--line);padding:30px 0}.priv ul{margin-top:clamp(40px,5vw,72px);border-bottom:1px solid var(--line)}.priv li>svg{width:52px;height:52px}
+
+/* Coming soon */
+.next{background:var(--page);padding-block:clamp(84px,10vw,150px)}.next .head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 40px;margin-bottom:clamp(40px,5vw,72px)}
+.next .lead{max-width:24em}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,4vw,56px) 24px}
+.s h3{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}.s>h3{margin:22px 0 8px}.s>p{max-width:32em}.s .pic{min-height:336px}.s.wide{grid-column:1/-1}
+.ideas .name{display:flex;align-items:center;justify-content:space-between;gap:12px}.ideas ul{margin:16px -10px -8px;display:grid;gap:4px;font-size:16px;line-height:22px;letter-spacing:-.01em}.ideas li{padding:12px 14px;border-radius:14px;color:var(--quiet)}.ideas .on{background:var(--soft);color:var(--onsoft)}
+.s.wide .top{margin:28px 0 0;align-items:start}.s.wide h3{margin:0}
+.post{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(22px,4vw,56px);min-height:0!important}
+.outs{display:grid;gap:10px}.outs .card{padding:18px 22px;border-radius:20px;font-size:16px;line-height:1.45}.outs b{display:block;font:400 19px/1.2 var(--serif);margin-bottom:6px}
+.mid{display:grid;place-items:center;padding:28px}
+.mine{position:relative;font-size:clamp(22px,2.2vw,29px);line-height:1.5;color:var(--text);background:var(--paper);border-radius:24px;padding:26px 30px 74px;box-shadow:var(--shadow);width:min(100%,430px)}
+.mine span{position:absolute;left:26px;bottom:20px;display:flex;gap:12px;align-items:center;font-size:16px;background:var(--text);color:var(--bg);border-radius:99px;padding:8px 8px 8px 18px}.mine span b{font-weight:500;background:var(--lilac);color:var(--onlilac);border-radius:99px;padding:5px 13px}
+.catch{width:min(100%,430px)}.catch ul{display:grid;gap:12px;margin-top:16px}.catch li{display:flex;gap:12px;align-items:center}
+.phone{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);width:min(310px,86%);height:460px;border-radius:50px;background:var(--paper);color:var(--text);border:9px solid #120d1a;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.phone .msg{padding:0 12px 10px}.phone .say2{display:flex;align-items:center;gap:8px;margin:0 10px 10px;border:1px solid var(--line);border-radius:22px;padding:5px 5px 5px 15px;font-size:16px;line-height:22px}.say2 .round{margin-left:auto;width:32px;height:32px}.say2 .round svg{width:15px}
+.kb{display:grid;gap:7px;background:var(--field);padding:9px 5px 8px}.kb div{display:flex;gap:5px;justify-content:center}.kb i{font-style:normal;flex:0 1 24px;height:34px;border-radius:7px;background:var(--picked);display:grid;place-items:center}.kb .k{flex:0 0 52px;background:var(--lilac);color:#120d1a}.kb .k svg{width:25px}.kb .sp{flex:1 1 auto}.kb .w{flex:0 0 50px}
+.kb b{width:104px;height:4px;border-radius:4px;background:var(--text);margin:7px auto 0}
+.web{position:relative;width:min(100%,460px);aspect-ratio:460/270}.web>svg{position:absolute;inset:0;width:100%;height:100%}.web b,.hub{position:absolute;display:grid;place-items:center;background:var(--paper)}.web b{width:33%;height:22%;border-radius:99px;color:var(--text)}.hub{left:6.5%;top:32%;width:27%;height:38.5%;border-radius:28%;background:var(--lilac);color:#120d1a}.hub svg{width:62%}
+
+/* Questions */
+.qa{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px clamp(32px,6vw,96px);padding-block:clamp(84px,10vw,150px)}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0}summary::-webkit-details-marker{display:none}
+summary svg{flex:none;width:20px;height:20px;transition:transform .25s}details[open] summary svg{transform:rotate(45deg)}details p{padding:0 40px 26px 0;max-width:38em}
+
+/* Close */
+.end{position:relative;overflow:hidden;background:var(--lilac);color:var(--ink);padding-top:clamp(84px,10vw,150px);text-align:center}
+.end h2{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:0 .22em}.end h2 svg{width:4.35em;height:1.014em;transform:translateY(.24em)}
+.end .lead{margin:clamp(26px,3vw,40px) auto 28px;max-width:28em;text-wrap:balance}
+form{display:flex;gap:6px;max-width:480px;margin:auto;background:#fff;border-radius:99px;padding:6px}form input{flex:1;border:0;background:none;color:#25212b;font-size:17px;padding:0 18px;height:54px;border-radius:99px}form input::placeholder{color:#6b6576}
+#said{min-height:26px;margin-top:16px;font-size:16px}.tail{display:block;width:100%;height:auto;margin-top:clamp(20px,3vw,40px);margin-bottom:-3.4%}
+.draw path{stroke-dasharray:1;animation:draw 3.2s cubic-bezier(.4,0,.3,1) both}@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+footer{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;padding-block:36px;font-size:16px}footer .word{width:112px;margin-right:auto}footer a{text-decoration:none;padding:10px 0}
+
+/* Type. The names are the text styles in Figma. Name, Reading, Body, Small and Tiny are the app's own. */
+h1{font-size:clamp(54px,7.0835vw,102px)}                                                        /* Landing/Hero */
+.change h2,.end h2{font-size:clamp(56px,8.334vw,120px);line-height:.96}                          /* Landing/Loud */
+h2{font-size:clamp(42px,6.112vw,88px)}                                                          /* Landing/Title */
+.moments>h2,.qa h2{font-size:clamp(38px,4.445vw,64px);line-height:1.04}                          /* Landing/Title small */
+.top h3,.priv h3,.tell blockquote{font:400 clamp(28px,2.92vw,42px)/1.14 var(--serif);letter-spacing:-.03em} /* Landing/Heading */
+.moments h3,.s>h3,.crop .name{font:400 clamp(25px,2.362vw,34px)/1.12 var(--serif);letter-spacing:-.03em}    /* Landing/Subheading */
+.name,summary{font:400 26px/32px var(--serif);letter-spacing:-.024em}                      /* Name */
+.app b,.web b,.outs b{font:400 20px/26px var(--serif);letter-spacing:-.024em}                    /* Landing/Label */
+#out,.crop .big,.mine{font-size:clamp(21px,1.945vw,28px);line-height:1.43;letter-spacing:-.01em} /* Landing/Example */
+.lead,.card .mean{font-size:clamp(18px,1.459vw,21px);line-height:1.43;letter-spacing:-.01em}     /* Landing/Lead */
+#draft,.talk .bub,.typed,.auto,.app,.letters input{font-size:18px;line-height:27px;letter-spacing:-.01em}   /* Reading */
+.facts p,.cards p,.s>p,.priv p,details p,.catch ul,.phone p{letter-spacing:-.01em}               /* Landing/Body: the page's own size */
+nav .l,.bub,.steps,.crop .was,.ask,.person dl,#asks .chip,.tell cite,#depth,.outs .card,.mine span,#said,footer,.btn,nav .btn,.sm,.mine span b,form input{font-size:16px;line-height:22px;letter-spacing:-.01em} /* Body, Body strong */
+.say small,.row>span:first-child,.pill em,.chip,.card .rel,.fact p,.seg button,#depth dt,.letters label,.kb i{font-size:15px;line-height:20px;letter-spacing:-.01em} /* Small */
+.soon{font-size:14px;line-height:19px;padding:5px 12px}                                          /* Tiny */
+@media(max-width:640px){summary{font-size:20px;line-height:26px}.web b{font-size:16px;line-height:20px} /* Landing/Label small */}
+
+@media(max-width:1000px){
+.hero{grid-template-columns:minmax(0,1fr);min-height:0}.say{padding:132px 20px 48px}.stage{padding:48px 20px 56px}#demo{margin:0 auto;width:min(100%,600px)}
+.moments{grid-template-columns:minmax(0,1fr);gap:48px}.moments>h2{grid-column:1}.steps{display:none}
+.change,.tell,.qa{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}.two .pic{min-height:0}.letters{padding:44px 24px}}
+@media(max-width:640px){
+body{font-size:16px}.w{display:none}.top,.post,.read{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:minmax(0,1fr)}
+.apps{padding:28px 16px;gap:12px}.apps>.app:nth-child(n){margin:0;grid-template-columns:minmax(0,1fr) auto;padding:14px 12px 14px 20px;gap:4px 12px}.apps .app b{grid-column:1/-1}
+.priv li{grid-template-columns:52px minmax(0,1fr);padding:24px 0}.priv li svg{width:42px;height:42px}.priv li p{grid-column:2}
+.win{padding:18px 16px 16px;border-radius:22px}.box{padding:14px 12px 10px}.pill em{display:none}.pill .ok{margin-left:0}.pill .undo{margin-left:auto}
+.crop{margin:28px 20px 48px;padding:22px 22px 66px}.pic{min-height:0}.strip{grid-row:1;gap:3px}.strip i{height:7px}footer .word{flex:1 0 100%;margin:0}footer .word svg{width:112px}
+form{flex-wrap:wrap;background:none;padding:0;gap:10px}form input{flex:1 1 100%;background:#fff;text-align:center}form .btn{width:100%}.s .pic{min-height:300px}.s .hand{min-height:344px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<path id="mondy" d="M842,-650.9L743.2,-626.4L757.6,-651.2L757.6,-49.8L743.2,-69.8L842,-48.1L842,0L587.8,0L587.8,-48.1L688.9,-70.2L672.2,-49.8L672.2,-597.4L686.1,-596.4L466.4,-182.4L405.6,-178L193,-598.7L206.7,-599.3L206.7,-49.8L194,-68.7L291.5,-48.1L291.5,0L46.6,0L46.6,-48.1L145.4,-69.8L131,-49.8L131,-651.2L145.4,-627.2L46.6,-645.9L46.6,-694L244,-699L452.3,-269.3L439.7,-269.3L655.2,-694L842,-699ZM1146.6,-538.5Q1257.5,-538.5 1320.5,-469.3Q1383.6,-400.2 1383.6,-273.9Q1383.6,-187.6 1353.1,-124.1Q1322.6,-60.5 1265.9,-25.5Q1209.2,9.5 1129.4,9.5Q1019.7,9.5 958.1,-58.5Q896.5,-126.6 896.5,-253.7Q896.5,-341.8 926.4,-405.4Q956.2,-469.1 1012.2,-503.8Q1068.2,-538.5 1146.6,-538.5ZM1141.8,-472.4Q1068.2,-472.4 1029.2,-416.9Q990.3,-361.4 990.3,-258.4Q990.3,-156.6 1027.4,-106.6Q1064.5,-56.6 1134.5,-56.6Q1185.6,-56.6 1219.9,-81.8Q1254.3,-107 1272.1,-154.7Q1289.9,-202.5 1289.9,-268.9Q1289.9,-369.1 1251.4,-420.8Q1212.8,-472.4 1141.8,-472.4ZM1445.9,0L1445.9,-48.1L1535.1,-68.3L1522.3,-52.9L1522.3,-474.5L1535.1,-457.9L1445.9,-478.2L1445.9,-526.2L1592.1,-533.2L1604.5,-435.3L1592.3,-440.2Q1641.6,-490.9 1696,-514.7Q1750.4,-538.5 1799.4,-538.5Q1866.2,-538.5 1909.9,-497.6Q1953.7,-456.6 1952.4,-371.9L1952.4,-52.9L1941.9,-67.9L2028.8,-48.1L2028.8,0L1789.9,0L1789.9,-48.1L1874.9,-67.1L1862.4,-51.3L1862.4,-352.5Q1862.4,-412.3 1835.4,-440.4Q1808.4,-468.5 1763.4,-468.5Q1728.3,-468.5 1686.7,-449.3Q1645.1,-430 1605.2,-389.8L1612.3,-406.6L1612.3,-51.3L1601.8,-66.7L1684.8,-48.1L1684.8,0ZM2285.3,9.5Q2229.4,9.5 2184.6,-21Q2139.8,-51.5 2113.8,-111.1Q2087.9,-170.7 2087.9,-255.6Q2087.9,-396.3 2159.5,-467.4Q2231,-538.5 2357,-538.5Q2382.8,-538.5 2410.1,-534.9Q2437.4,-531.4 2466.6,-523.9L2448.8,-513.3L2448.8,-708.3L2457.7,-696.8L2367.4,-718.4L2367.4,-765.8L2538.8,-772.8L2538.8,-53.6L2525.9,-68.6L2615.2,-49.3L2615.2,-1.2L2468.9,5.1L2456.1,-80.7L2466.4,-76.5Q2421.5,-33.5 2376.6,-12Q2331.6,9.5 2285.3,9.5ZM2317.7,-58.5Q2350.9,-58.5 2387.1,-76.3Q2423.3,-94.2 2460.1,-129.7L2448.8,-100.2L2448.8,-475.8L2460.8,-454Q2402.3,-472.4 2354.1,-472.4Q2268.9,-472.4 2225.3,-417.1Q2181.7,-361.8 2181.7,-263.6Q2181.7,-199.8 2199.2,-153.6Q2216.8,-107.3 2247.6,-82.9Q2278.4,-58.5 2317.7,-58.5ZM3872.2,234.2L3880.7,168.7Q3893.3,170.5 3904.1,171.4Q3914.9,172.3 3924.6,172.3Q3973,172.3 4002.9,150.6Q4032.8,128.9 4053.8,85.5Q4074.8,42 4096,-23.5L4092.9,9.3L3905.1,-475.8L3916.4,-466.3L3852.6,-477.8L3852.6,-525.8L4076.8,-532.8L4076.8,-484.7L3990.2,-468.6L3996.3,-478.1L4141.7,-62.1L4120.6,-66.3L4258.5,-476.5L4264.7,-466.5L4179.9,-477.8L4179.9,-525.8L4396.3,-532.8L4396.3,-484.7L4327.5,-467.8L4342.3,-477.3L4168.2,1.1Q4149.4,52.9 4129.2,96.2Q4108.9,139.6 4082.9,171.8Q4056.9,204 4020.4,221.8Q3983.8,239.5 3932.3,239.5Q3906.9,239.5 3872.2,234.2Z"/>
+<path id="waa" d="M3117.5,-396.9C3024.3,-537.3 2774.7,-526.5 2719.3,-256.5C2672.8,-18.9 2887.4,45.9 3018.1,-170.1C3070.3,-256.5 3120.6,-375.3 3154.7,-494.1C3106.1,-288.9 3018.9,-24.3 3143.7,-29.7C3203.7,-35.1 3279,-83.7 3318.7,-256.5C3386.1,-537.3 3623.7,-537.3 3716.9,-396.9C3623.7,-537.3 3374.1,-526.5 3318.7,-256.5C3272.2,-18.9 3486.8,45.9 3617.5,-170.1C3669.7,-256.5 3720,-375.3 3754.1,-494.1C3705.5,-288.9 3618.3,-24.3 3743.1,-29.7C3797.7,-35.1 3838.9,-67.5 3871,-116.1" pathLength="1"/>
+<symbol id="aa" viewBox="0 0 236 104"><path class="p" stroke-width="16" pathLength="1" d="M84.5,27C67.2,1 21,3 10.7,53C2.1,97 41.9,109 66.1,69C75.7,53 85.1,31 91.4,9C82.4,47 66.2,96 89.3,95C100.4,94 114.4,85 121.7,53C134.2,1 178.2,1 195.5,27C178.2,1 132,3 121.7,53C113.1,97 152.9,109 177.1,69C186.7,53 196.1,31 202.4,9C193.4,47 177.2,96 200.3,95C210.4,94 218.1,88 224,79"/></symbol>
+<g id="word"><use href="#mondy" fill="currentColor"/><use href="#waa" class="p" style="stroke:var(--aa,currentColor)" stroke-width="81"/></g>
+<symbol id="check" viewBox="0 0 18 18"><path class="p" stroke-width="2.2" d="M3.5,9.6L7.4,13.4L14.6,5"/></symbol>
+<symbol id="up" viewBox="0 0 18 18"><path class="p" stroke-width="2.2" d="M9,15V3.4M4,8.2L9,3.2L14,8.2"/></symbol>
+<symbol id="undo" viewBox="0 0 18 18"><path class="p" stroke-width="1.8" d="M6.6,3L3,6.6L6.6,10.2M3.4,6.6H11C13.2,6.6 15,8.3 15,10.5C15,12.7 13.2,14.4 11,14.4H7.6"/></symbol>
+<symbol id="plus" viewBox="0 0 20 20"><path class="p" stroke-width="2" d="M10,3V17M3,10H17"/></symbol>
+<symbol id="moon" viewBox="0 0 50 50"><path class="p" stroke-width="3.9" d="M29,7C16,7 7,17 8,28C9,39 20,46 31,43C37,41 41,37 43,32C34,36 24,31 22,22C21,16 23,11 29,7"/></symbol>
+<symbol id="sun" viewBox="0 0 50 50"><path class="p" stroke-width="3.9" d="M33,20C29,14 20,14 17,21C14,28 18,35 25,35C33,35 37,27 33,20M25,4C25,5 25,6 25,7M25,43C25,44 25,45 25,46M4,25C5,25 6,25 7,25M43,25C44,25 45,25 46,25M10,10L12,12M38,38L40,40M40,10L38,12M12,38L10,40"/></symbol>
+<symbol id="i-paste" viewBox="0 0 50 50"><path class="p" stroke-width="2.4" d="M9,17C15,16 22,16 28,17C29,25 29,34 28,43C22,44 15,44 9,43C8,34 8,25 9,17M16,16C16,13 16,10 17,7C23,6 28,6 33,7M36,20C36,25 36,30 35,35C33,36 31,36 29,36M37,5C40,8 43,11 46,14M46,5C43,8 40,11 37,14"/></symbol>
+<symbol id="i-send" viewBox="0 0 50 50"><path class="p" stroke-width="2.4" d="M5,24C18,18 31,12 45,6C41,18 36,31 31,44C27,38 23,33 19,30C14,28 9,26 5,24M45,6C36,14 27,22 19,30C19,35 19,39 20,43C22,40 24,38 26,36"/></symbol>
+<symbol id="i-eye" viewBox="0 0 50 50"><path class="p" stroke-width="2.4" d="M5,20C14,33 36,33 45,20M10,26C9,29 7,31 5,33M19,30C18,33 17,36 16,39M31,30C32,33 33,36 34,39M40,26C41,29 43,31 45,33"/></symbol>
+<symbol id="i-log" viewBox="0 0 50 50"><path class="p" stroke-width="2.4" d="M8,9C18,8 31,8 41,9C42,18 42,26 41,34C31,35 18,35 8,34C7,26 7,18 8,9M3,41C17,42 32,42 47,41M16,17C22,16 28,16 34,17M16,25C20,24 24,24 28,25"/></symbol>
+<symbol id="i-key" viewBox="0 0 50 50"><path class="p" stroke-width="2.4" d="M19,30C11,25 3,33 8,41C14,48 25,42 21,33C29,24 37,16 45,7M37,15C39,17 41,19 43,21M31,22C33,24 34,25 36,27"/></symbol>
+<symbol id="i-talk" viewBox="0 0 50 50"><path class="p" stroke-width="2.4" d="M8,10C19,8 32,8 42,10C44,18 44,25 42,32C35,34 28,34 22,34C18,38 14,41 10,43C11,39 11,36 11,33C9,33 8,32 7,32C6,25 6,17 8,10M16,21C20,20 23,20 26,21M30,21C32,20 33,20 35,21"/></symbol>
+</defs></svg>
+
+<nav aria-label="Main">
+<a class="word" href="#top" aria-label="Mondaay" style="--aa:var(--pen)"><svg viewBox="46.6 -774 4349.7 1014" aria-hidden="true"><use href="#word"/></svg></a>
+<a class="l" href="#how">How it helps</a><a class="l" href="#features">Features</a><a class="l" href="#privacy">Privacy</a><a class="l" href="#soon">Coming soon</a>
+<button class="mode" id="mode" aria-pressed="false" aria-label="Night mode"><svg class="moon" viewBox="0 0 50 50" aria-hidden="true"><use href="#moon"/></svg><svg class="sun" viewBox="0 0 50 50" aria-hidden="true"><use href="#sun"/></svg></button>
+<a class="btn" href="#join">Early access</a>
+</nav>
+
+<main id="top">
+<header class="hero">
+<div class="say">
+<h1 aria-label="Still sounds like you">Still sounds like <svg class="you" viewBox="-5 -5 180 99" aria-hidden="true"><path class="p" stroke-width="7.8" d="M6.9,2.8C1.5,23.3 3.4,47.1 18.5,46.5C32.6,46 39.4,22.3 43.7,1.7C39.9,27.7 33.2,61.1 18.3,79.5C8.4,91.3 -4.9,84.9 1.8,71.9C9.8,57.9 39.4,53.6 54.8,40.6C60.7,35.2 60.3,28.7 61.6,22.3C64.9,6.1 77.7,-2.6 88.1,.7C75.5,-2.6 63.6,8.2 61.3,24.4C59.2,39.5 68.1,47.6 78.9,47.1C93,46.5 100.8,34.1 101.2,20.1C101.9,8.2 96.8,.1 87,.7C94.7,9.8 108.7,9.8 119.2,2.8C112.7,23.3 110.2,47.1 124.3,46.5C138.4,46 146.2,23.3 150.5,2.3C145.1,23.3 142.6,47.1 154.5,46.5C161,46.5 165.3,41.7 169.8,34.7"/></svg></h1>
+<p class="lead">Write it rough, right where you chat. Mondaay fixes the message in its own field and keeps your voice.</p>
+<a class="btn" href="#join">Early access</a>
+<small>For Mac. iPhone is coming soon.</small>
+</div>
+<div class="stage">
+<div class="lines" aria-hidden="true"><svg viewBox="0 0 620 860" preserveAspectRatio="xMidYMid slice"><g class="p" stroke-width="11"><path data-aa="6" transform="translate(-230 -170) scale(4.3)"/><path data-aa="6" transform="translate(-60 470) scale(4.3)"/></g></svg></div>
+<section class="win" id="demo" aria-label="Try Mondaay in a sample chat">
+<div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="name">Dana</div>
+<div id="thread"><div class="msg"><span class="ava" data-n="D">D</span><p class="bub">Morning! How are the boards going?</p></div></div>
+<div class="box"><p id="draft" aria-live="polite">hi dana, boards is ready. can you look on it till thursday? i give them on friday</p><div class="row" id="bar"><span>Press <svg class="ia" viewBox="0 0 236 104" role="img" aria-label="aa"><use href="#aa"/></svg></span><button class="aab go" aria-label="Fix with Mondaay"><svg viewBox="0 0 236 104" aria-hidden="true"><use href="#aa"/></svg></button></div></div>
+</section>
+</div>
+</header>
+
+<ul class="wrap facts">
+<li><svg aria-hidden="true"><use href="#i-paste"/></svg><p>Works inside the message field, <b>so there is nothing to copy and paste</b></p></li>
+<li><svg aria-hidden="true"><use href="#i-send"/></svg><p>Fixes, explains, suggests. <b>You are the one who presses Send</b></p></li>
+<li><svg aria-hidden="true"><use href="#i-eye"/></svg><p><b>Reads the chat only when you press <svg class="ia" viewBox="0 0 236 104" role="img" aria-label="aa"><use href="#aa"/></svg>,</b> and rests the other time</p></li>
+</ul>
+
+<section class="wrap moments" id="how">
+<h2>For the message you write, and the one you just got.</h2>
+<div class="steps" aria-hidden="true"><a href="#m1" class="on" tabindex="-1">When you write</a><a href="#m2" tabindex="-1">When you read</a><a href="#m3" tabindex="-1">When you come back</a></div>
+<div class="cards">
+<article id="m1"><h3>Type fast, fix it once</h3><p>Leave the grammar and the word order as they come. Press <svg class="ia" viewBox="0 0 236 104" role="img" aria-label="aa"><use href="#aa"/></svg> or ⌥M, and in about two seconds the message is clean. A thin line marks each word that changed, and undo brings yours back.</p>
+<figure class="pic write"><div class="lines" aria-hidden="true"><svg viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice"><path class="p" stroke-width="11" data-aa="5" transform="translate(-60 -40) scale(4.6)"/></svg></div>
+<div class="win crop"><div class="name">Timur</div><p class="was">file is ready, i would move launch on monday so we have a time for testing</p><p class="big"><u>The file</u> is ready. <u>I'd</u> move <u>the</u> launch <u>to Monday</u>, so we have <u>time</u> for testing.</p></div>
+<div class="keys" aria-label="Option M"><kbd>⌥</kbd><kbd>M</kbd></div></figure></article>
+<article id="m2"><h3>Know what they mean</h3><p>Long, hurried, or in your second language. Open the card and Mondaay tells you in one or two plain sentences what the person wants. Answer in a few words, or leave the first draft to it.</p>
+<figure class="pic ink"><div class="lines" aria-hidden="true"><svg viewBox="0 0 600 480" preserveAspectRatio="xMidYMid slice"><path class="p" stroke-width="11" data-aa="4" transform="translate(150 40) scale(4.4)"/></svg></div>
+<div class="talk"><div class="msg"><p class="bub">heyy so are you around fri?? was thinking that place again, aizada said maybe, need to tell them today tho</p></div>
+<div class="card"><div class="name">Dana</div><p class="rel" style="margin:2px 0 14px">A friend</p><p class="mean" style="margin:0">Asks if you are free on Friday evening, and hopes for an answer today.</p><div class="ask"><span>Your answer<span class="w">, or leave it to me</span></span><span class="round ok"><svg viewBox="0 0 18 18" aria-hidden="true"><use href="#up"/></svg></span></div></div></div></figure></article>
+<article id="m3"><h3>Pick up where you left off</h3><p>Everyone you write to gets a short page: who they are to you, how you write to them, what is still open. Mondaay suggests one fact at a time, and keeps it only when you say yes.</p>
+<figure class="pic soft"><div class="lines" aria-hidden="true"><svg viewBox="0 0 600 520" preserveAspectRatio="xMidYMid slice"><path class="p" stroke-width="11" data-aa="5" transform="translate(-160 30) scale(4.4)" opacity=".5"/></svg></div>
+<div class="card person"><div class="name">Dana</div><dl><div><dt>You are</dt><dd>A friend</dd></div><div><dt>You write</dt><dd>English, short</dd></div><div><dt>Open now</dt><dd>Dinner on Friday</dd></div></dl>
+<div class="fact" id="fact" aria-live="polite"><p class="q">Is this true about Dana?</p><p>Likes the question first</p><div><button class="sm y" id="yes">Yes, keep it</button><button class="sm" id="no">No</button></div></div></div></figure></article>
+</div>
+</section>
+
+<section class="wrap change">
+<div><h2>Change anything</h2><p class="lead">Ask the way you would ask a friend who writes well. The message changes in place, as often as you like.</p></div>
+<div class="card"><div class="name">To Timur</div><p id="out" aria-live="polite">I can't join on Thursday. Could you send me the notes after?</p>
+<div class="typed"><span id="ask">Pick a change below</span><span class="aab" aria-hidden="true"><svg viewBox="0 0 236 104"><use href="#aa"/></svg></span></div>
+<div id="asks" role="group" aria-label="Changes to try"></div></div>
+</section>
+
+<section class="story"><div class="wrap">
+<div class="hello"><svg viewBox="20 -790 4760 1040" role="img" aria-label="Mondaay!"><use href="#mondy" fill="#fff"/><g id="big" style="color:#c3a2fb"><path class="p" stroke-width="81" pathLength="1" d="M3117.5,-396.9C3024.3,-537.3 2774.7,-526.5 2719.3,-256.5C2672.8,-18.9 2887.4,45.9 3018.1,-170.1C3070.3,-256.5 3120.6,-375.3 3154.7,-494.1C3106.1,-288.9 3018.9,-24.3 3143.7,-29.7C3203.7,-35.1 3279,-83.7 3318.7,-256.5C3386.1,-537.3 3623.7,-537.3 3716.9,-396.9C3623.7,-537.3 3374.1,-526.5 3318.7,-256.5C3272.2,-18.9 3486.8,45.9 3617.5,-170.1C3669.7,-256.5 3720,-375.3 3754.1,-494.1C3705.5,-288.9 3618.3,-24.3 3743.1,-29.7C3797.7,-35.1 3838.9,-67.5 3871,-116.1"/></g><path d="M4516.3 -223.9 4502.2 -699H4598.9L4584.9 -228.7ZM4493.5 -50.5Q4493.5 -76.1 4510.5 -91.5Q4527.6 -106.8 4550.4 -106.8Q4576.6 -106.8 4591.9 -91.5Q4607.3 -76.1 4607.3 -50.5Q4607.3 -24.9 4590.3 -9.5Q4573.2 5.8 4550.4 5.8Q4524.6 5.8 4509.1 -9.5Q4493.5 -24.9 4493.5 -50.5Z" fill="#fff"/></svg>
+<button class="auto" id="auto" aria-label="Dismiss the correction to Monday"><span>Monday</span><span><svg viewBox="0 0 14 14" aria-hidden="true"><path class="p" stroke-width="2" d="M2,2L12,12M12,2L2,12"/></svg></span></button></div>
+<div class="tell"><blockquote>“Mondaay! is how I greet my colleagues in the group chat.”<cite>Sher, who makes Mondaay</cite></blockquote>
+<p class="lead">A spellchecker sees a mistake and takes one a away. But the second a is the whole hello. So that became the rule here: fix what gets in the way, and leave what is yours.</p></div>
+</div></section>
+
+<section class="wrap feat" id="features">
+<h2>Right there in the chat</h2>
+<div class="f"><div class="top"><h3>One button on every message field</h3><p class="lead">Slack, Teams, Telegram, WhatsApp. It writes in the language of the chat, English or Russian, and in the tone you use with that person.</p></div>
+<div class="pic apps"><div class="lines" aria-hidden="true"><svg viewBox="0 0 1240 520" preserveAspectRatio="xMidYMid slice"><path class="p" stroke-width="11" data-aa="7" transform="translate(-40 -20) scale(5.4)"/></svg></div>
+<div class="app"><b>Slack</b><span>Morning all, the boards are up</span><span class="aab" aria-hidden="true"><svg viewBox="0 0 236 104"><use href="#aa"/></svg></span></div>
+<div class="app"><b>Teams</b><span>I'll share the file after the call.</span><span class="aab" aria-hidden="true"><svg viewBox="0 0 236 104"><use href="#aa"/></svg></span></div>
+<div class="app"><b>Telegram</b><span lang="ru">Привет! Я уже дома, позвоню вечером</span><span class="aab" aria-hidden="true"><svg viewBox="0 0 236 104"><use href="#aa"/></svg></span></div>
+<div class="app"><b>WhatsApp</b><span>Can we move lunch to 2?</span><span class="aab" aria-hidden="true"><svg viewBox="0 0 236 104"><use href="#aa"/></svg></span></div></div></div>
+<div class="f" style="margin-bottom:0"><div class="top"><h3>Gets to know people from the chats you already have</h3><p class="lead">Choose how far back to read. Mondaay scrolls the chat, writes a short page about the person, and shows it to you before anything is saved.</p></div>
+<div class="two"><div class="pic ink read"><div class="card"><div class="name">How far back should I read?</div><div class="seg" id="seg" role="group" aria-label="How far back"><button aria-pressed="false">Recent</button><button aria-pressed="true">Month</button><button aria-pressed="false">Everything</button></div><dl id="depth" aria-live="polite"><div><dt>Reads</dt><dd>About a month back</dd></div><div><dt>Good for</dt><dd>Tone, relationship, what is open now</dd></div><div><dt>Keeps</dt><dd>A short page, once you say yes</dd></div></dl></div><div class="strip" id="strip" aria-hidden="true"></div></div>
+<div class="pic letters"><span class="ava" id="face" aria-hidden="true">D</span><label for="who">Type a name, the pen writes the initials<input id="who" value="Dana" maxlength="24" autocomplete="off" spellcheck="false"></label></div></div></div>
+</section>
+
+<section class="wrap priv" id="privacy" style="padding-top:clamp(84px,10vw,150px)">
+<h2>It minds its own business</h2>
+<ul>
+<li><svg aria-hidden="true"><use href="#i-eye"/></svg><h3>Reads when you press</h3><p>One press sends your draft and the part of the chat on your screen to Claude, the AI that does the writing. Pictures of the window are not kept.</p></li>
+<li><svg aria-hidden="true"><use href="#i-send"/></svg><h3>Leaves Send to you</h3><p>Mondaay writes into the field and stops there. No message goes out without you.</p></li>
+<li><svg aria-hidden="true"><use href="#i-log"/></svg><h3>Keeps its notes on your Mac</h3><p>People pages are plain text files that you can open, edit or delete. The log of requests lasts 30 days.</p></li>
+<li><svg aria-hidden="true"><use href="#i-key"/></svg><h3>Stays out of passwords</h3><p>It never opens in a password field or a password manager.</p></li>
+</ul>
+</section>
+
+<section class="next" id="soon"><div class="wrap">
+<div class="head"><h2>Coming soon</h2><p class="lead">Mondaay changes a little every week. This is what we are drawing now.</p></div>
+<div class="grid">
+<article class="s wide"><figure class="pic post"><div class="lines" aria-hidden="true"><svg viewBox="0 0 1240 460" preserveAspectRatio="xMidYMid slice"><path class="p" stroke-width="11" data-aa="7" transform="translate(-300 -30) scale(5)" opacity=".16"/></svg></div>
+<div class="card ideas" style="position:relative"><div class="name">Your ideas <span class="soon">MCP</span></div><ul><li class="on">Changed “submit” to “send” on one form</li><li>What twelve user calls had in common</li><li>Why I draw the empty state first</li></ul></div>
+<div class="outs" style="position:relative"><div class="card" style="margin-right:12%"><b>LinkedIn</b>We changed one word on a form. “Submit” became “Send”, and since then nobody asks what happens next. I keep thinking about how much one word was asking of people.</div><div class="card" style="margin-left:12%"><b>X</b>Changed “Submit” to “Send” on one form. Suddenly nobody asks what happens next.</div><div class="card" lang="ru" style="margin-right:12%"><b>Telegram</b>Заменили в форме «Submit» на «Send». И вдруг никто не спрашивает, что будет дальше.</div></div></figure>
+<div class="top"><h3>Posts in your voice <span class="soon">Coming soon</span></h3><p class="lead">Your ideas come in through MCP, and Mondaay turns each one into a ready post for LinkedIn, X or Telegram. Your people and your chats stay out of it.</p></div></article>
+<article class="s"><figure class="pic soft mid"><p class="mine">Could you take a look <u>by</u> Thursday?<span>till <b>Use mine</b></span></p></figure><h3>Use mine <span class="soon">Coming soon</span></h3><p>Click a marked word to get your own one back, and leave the rest as it is.</p></article>
+<article class="s"><figure class="pic ink mid"><div class="card catch"><div class="name">Design team, 84 messages</div><ul><li><span class="ava" data-n="D">D</span>Dana needs the file from you today.</li><li><span class="ava" data-n="T">T</span>Timur's call moved to 3.</li><li><span class="ava"><svg style="width:64%" viewBox="0 0 236 104" aria-hidden="true"><use href="#aa"/></svg></span>The rest is about lunch.</li></ul></div></figure><h3>Catch up <span class="soon">Coming soon</span></h3><p>A long group chat, told in three lines, with the one that needs you first.</p></article>
+<article class="s"><figure class="pic hand"><div class="phone" aria-hidden="true"><div class="msg"><span class="ava" data-n="D">D</span><p class="bub">Where are you?</p></div><div class="say2"><span>On my way, 10 min late</span><span class="round ok"><svg viewBox="0 0 18 18"><use href="#up"/></svg></span></div><div class="kb" id="kb"></div></div></figure><h3>Mondaay for iPhone <span class="soon">Coming soon</span></h3><p>The same <svg class="ia" viewBox="0 0 236 104" role="img" aria-label="aa"><use href="#aa"/></svg>, as a key on your keyboard.</p></article>
+<article class="s"><figure class="pic soft mid"><div class="web" role="img" aria-label="Mondaay connected to Claude, your editor and your email"><svg viewBox="0 0 460 270" aria-hidden="true"><g class="p" stroke-width="3"><path d="M150,136C200,120 226,60 292,48"/><path d="M150,138C206,146 246,128 300,136"/><path d="M150,140C196,160 232,212 286,224"/></g></svg><span class="hub"><svg viewBox="0 0 236 104" aria-hidden="true"><use href="#aa"/></svg></span><b style="left:62%;top:7%">Claude</b><b style="left:65%;top:39.5%">Your editor</b><b style="left:61.5%;top:72%">Your email</b></div></figure><h3>Your voice in other tools <span class="soon">Coming soon</span></h3><p>Connect Mondaay once, and the AI tools you use already know how you write.</p></article>
+</div></div></section>
+
+<section class="wrap qa" id="questions"><h2>Good questions</h2><div>
+<details open><summary>What is Mondaay?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>A small Mac app that helps you write inside chat apps. It fixes the message you are writing, explains the one you got, and remembers how you talk to each person.</p></details>
+<details><summary>How is it different from a grammar checker?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>A grammar checker looks at the sentence. Mondaay also looks at who you are writing to and what they just said. A message to a friend stays short and loose, and a message to a client stays careful.</p></details>
+<details><summary>Can it send messages for me?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>It writes into the field and stops. Pressing Send is always yours.</p></details>
+<details><summary>Which languages does it write in?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>English and Russian. It follows the language of the chat, and you can ask for the other one at any time.</p></details>
+<details><summary>What happens to my messages?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>When you press <svg class="ia" viewBox="0 0 236 104" role="img" aria-label="aa"><use href="#aa"/></svg>, your draft and the visible part of the chat go to Claude and come back as text. Pictures of the window are not kept. People pages and a 30-day log stay on your Mac.</p></details>
+<details><summary>How much does it cost?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>There is no price yet. Early access comes first.</p></details>
+</div></section>
+
+<section class="end" id="join"><div class="wrap">
+<h2 aria-label="See you on Mondaay">See you on <svg viewBox="46.6 -774 4349.7 1014" aria-hidden="true"><use href="#word"/></svg></h2>
+<p class="lead">Early access opens soon. Come back on a Mondaay.</p></div>
+<svg class="tail" id="tail" viewBox="0 0 1440 170" aria-hidden="true"><path class="p" stroke-width="11" data-aa="10" transform="translate(-34 6) scale(1.36)" pathLength="1"/></svg>
+</section>
+</main>
+
+<footer class="wrap"><a class="word" href="#top" aria-label="Mondaay, back to top" style="--aa:var(--pen)"><svg viewBox="46.6 -774 4349.7 1014" aria-hidden="true"><use href="#word"/></svg></a><a href="#how">How it helps</a><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="#questions">Questions</a><span class="quiet">Made in Bishkek. The chats here are examples.</span></footer>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),all=(s,r=document)=>[...r.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion: reduce)'),wait=ms=>new Promise(r=>setTimeout(r,calm.matches?0:ms));
+const icon=(id,box)=>`<svg viewBox="${box||'0 0 18 18'}" aria-hidden="true"><use href="#${id}"/></svg>`;
+
+/* Day and night. The choice stays in this browser. */
+const root=document.documentElement,mode=$('#mode'),night=()=>root.dataset.look==='night',say=()=>mode.setAttribute('aria-pressed',night());say();
+mode.addEventListener('click',()=>{const turn=()=>{if(night())delete root.dataset.look;else root.dataset.look='night';say();try{localStorage.setItem('look',night()?'night':'day')}catch{}};
+if(document.startViewTransition&&!calm.matches)document.startViewTransition(turn);else turn()});
+
+/* The pen: one open line, any number of a's (docs/brand/README.md) */
+const pen=n=>{let d='M75.5,24C58.2,-2 12,0 1.7,50C-6.9,94 32.9,106 57.1,66C66.7,50 76.1,28 82.4,6C73.4,44 57.2,93 80.3,92';
+for(let i=1;i<n;i++){const x=112.7+111*(i-1),q=(a,b)=>`${+(x+a).toFixed(1)},${50+b} `;d+=`C${+(x-21.3).toFixed(1)},91 ${+(x-7.3).toFixed(1)},82 ${x},50 C${q(12.5,-52)}${q(56.5,-52)}${q(73.8,-26)}C${q(56.5,-52)}${q(10.3,-50)}${q(0,0)}C${q(-8.6,44)}${q(31.2,56)}${q(55.4,16)}C${q(65,0)}${q(74.4,-22)}${q(80.7,-44)}C${q(71.7,-6)}${q(55.5,43)}${q(78.6,42)}`}
+const e=112.7+111*(n-1);return d+`C${e-21.3},91 ${e-13.6},85 ${e-7.7},76`};
+all('[data-aa]').forEach(p=>p.setAttribute('d',pen(+p.dataset.aa)));
+
+/* Handwritten initials: the app's own letters, Sources/Mondaay/UI/Letters.swift */
+const twins={А:'A',В:'B',Е:'E',Ё:'E',К:'K',М:'M',Н:'H',О:'O',Р:'P',С:'C',Т:'T',Х:'X'};
+const L={A:"M6,96C20,66 34,34 45,4C53,34 63,66 76,96M20,66C36,60 52,60 66,64",B:"M15,5C15,36 14,66 12,95M4,11C34,-5 64,5 60,27C57,43 38,48 20,48C52,46 74,56 70,74C66,97 32,100 12,95",C:"M70,20C60,-2 30,0 16,26C0,56 8,92 38,96C54,97 66,90 74,80",D:"M17,6C17,36 16,66 14,95M4,11C46,-5 80,18 78,50C76,84 44,102 14,95",E:"M66,12C50,0 22,3 20,23C18,39 32,46 48,46C24,46 8,57 10,75C12,97 48,101 70,83",F:"M18,7C18,36 17,66 14,96M4,11C26,4 50,4 70,8M18,49C32,46 44,46 56,48",G:"M70,20C60,-2 30,0 16,26C0,56 8,94 38,96C60,97 72,80 72,57C62,55 54,55 44,57",H:"M12,4C12,36 11,66 8,96M72,4C70,36 69,66 68,96M11,51C31,46 50,46 70,49",I:"M4,7C16,4 28,4 40,6M22,5C22,36 20,66 18,95M0,96C14,95 26,95 38,93",J:"M20,9C34,4 50,4 64,6M48,5C50,36 50,60 44,80C38,99 12,101 4,80",K:"M14,4C14,36 13,66 12,96M68,4C54,26 36,43 14,55C36,56 54,74 72,96",L:"M18,4C18,36 16,66 14,93C32,97 52,97 70,90",M:"M6,96C10,64 14,34 18,4C28,34 38,54 50,74C60,54 72,30 84,4C86,36 90,66 94,96",N:"M10,96C11,64 12,34 12,4C32,36 54,68 74,96C74,64 75,34 76,4",O:"M46,4C20,2 4,30 6,56C8,82 24,97 42,97C68,97 84,70 80,42C77,16 62,0 40,6",P:"M16,6C16,36 15,66 12,96M4,11C40,-6 72,6 70,30C68,54 38,60 15,55",Q:"M46,4C20,2 4,30 6,56C8,82 24,97 42,97C68,97 84,70 80,42C77,16 62,0 40,6M50,72C60,84 72,95 86,102",R:"M16,6C16,36 15,66 12,96M4,11C40,-6 70,6 66,28C63,48 36,54 16,52C38,58 56,78 74,96",S:"M64,18C54,-2 18,0 16,24C14,50 68,44 66,72C64,100 18,104 6,78",T:"M2,9C26,4 52,4 78,7M40,6C41,36 40,66 36,96",U:"M10,4C6,40 4,96 38,96C70,96 74,44 74,4",V:"M6,4C16,38 28,68 38,96C50,68 62,36 74,4",W:"M4,4C10,38 18,68 26,96C36,70 44,46 52,24C58,50 66,74 74,96C84,66 92,36 98,4",X:"M8,4C30,36 52,66 74,96M72,4C52,34 28,66 4,96",Y:"M6,4C14,24 26,41 41,51M74,4C62,36 46,66 30,96",Z:"M8,9C30,4 52,4 72,6C52,36 28,66 6,94C30,90 54,92 76,95",Б:"M66,7C48,4 32,4 16,6C16,36 14,66 12,94C40,100 70,94 70,70C70,48 40,44 14,51",Г:"M68,9C50,4 34,4 18,6C18,36 16,66 14,96",Д:"M4,110C5,104 7,98 8,92C30,90 58,90 82,92C84,98 84,104 83,110M18,91C26,62 32,34 36,6C46,4 58,4 68,6C68,36 68,64 68,91",Ж:"M50,4C50,36 50,66 50,96M8,6C16,30 28,48 50,50C26,54 14,74 4,96M92,6C84,30 72,48 50,50C74,54 86,74 96,96",З:"M10,16C22,-4 64,0 62,24C60,42 44,47 30,47C52,46 70,56 68,74C64,100 20,102 6,80",И:"M12,4C12,36 11,66 10,96C32,66 54,36 76,4C74,36 73,66 72,96",Й:"M12,14C12,42 11,70 10,96C32,70 54,42 76,14C74,42 73,70 72,96M30,-12C36,-3 52,-3 60,-14",Л:"M2,94C18,92 26,60 32,6C46,4 58,4 72,6C72,36 72,66 72,96",П:"M12,96C13,66 14,36 14,6C34,4 54,4 74,6C74,36 73,66 72,96",У:"M8,4C14,28 26,48 42,58M76,4C64,40 50,72 36,88C28,98 14,98 6,90",Ф:"M50,-4C50,32 49,68 48,104M50,18C20,16 4,32 6,52C8,74 28,82 50,80C76,80 94,68 94,48C92,28 74,16 50,18",Ц:"M12,4C12,36 11,66 10,94C30,92 52,92 72,94C73,64 74,34 74,4M72,94C78,94 82,94 88,93C88,100 87,105 86,112",Ч:"M10,4C6,36 14,56 38,54C54,52 64,48 73,42M74,4C74,36 73,66 72,96",Ш:"M10,4C10,36 9,66 8,94C36,96 72,96 96,94C97,64 98,34 98,4M54,4C54,36 53,66 52,95",Щ:"M10,4C10,36 9,66 8,94C36,96 72,96 96,94C97,64 98,34 98,4M54,4C54,36 53,66 52,95M96,94C102,94 106,94 112,93C112,100 111,105 110,112",Э:"M8,20C18,-2 50,0 64,28C78,58 66,94 36,97C20,98 10,90 2,80M26,51C40,48 54,48 70,50",Ю:"M10,4C10,36 9,66 8,96M10,51C18,49 24,49 32,50M70,4C46,2 30,28 32,54C34,82 48,97 64,97C88,97 100,70 98,42C96,16 82,0 64,6",Я:"M70,6C70,36 69,66 68,96M70,7C36,-4 10,8 12,30C14,50 44,54 69,50C46,56 26,76 6,96",Ы:"M10,4C10,36 9,66 8,94C34,100 58,92 58,72C58,52 34,46 10,54M84,4C84,36 83,66 82,96",Ө:"M46,4C20,2 4,30 6,56C8,82 24,97 42,97C68,97 84,70 80,42C77,16 62,0 40,6M8,51C32,47 54,47 79,49",Ү:"M6,4C14,24 26,40 40,50C54,38 66,22 74,4M40,50C40,66 39,82 38,96"};
+const write=(el,text,live)=>{const cs=[...text].map(c=>twins[c]||c);if(!cs.length||cs.some(c=>!L[c])){el.textContent=text;return}
+let x=0,g='';for(const c of cs){const n=L[c].match(/-?\d+/g).map(Number),xs=n.filter((_,i)=>i%2===0),a=Math.min(...xs),b=Math.max(...xs);g+=`<path d="${L[c]}" pathLength="1" transform="translate(${x-a} 0)"/>`;x+=b-a+26}
+const k=(cs.length===1?.43:.32);el.innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true"${live?' class="draw"':''}><g class="p" stroke-width="${(4.7/k).toFixed(1)}" transform="translate(50 50) scale(${k}) skewX(-7) translate(${-(x-26)/2} -50)">${g}</g></svg>`};
+all('.ava[data-n]').forEach(e=>write(e,e.dataset.n));
+const who=$('#who'),face=$('#face');let last='';
+const initials=()=>{const t=who.value.trim().split(/\s+/).slice(0,2).map(w=>[...w][0]||'').join('').toUpperCase();if(t!==last){last=t;if(t)write(face,t,!calm.matches);else{face.innerHTML=icon('aa','0 0 236 104');face.firstChild.style.width='60%'}}};
+initials();who.addEventListener('input',initials);
+
+/* Demo in the first screen */
+const rough='hi dana, boards is ready. can you look on it till thursday? i give them on friday';
+const V={fix:"Hi Dana, <u>the boards are</u> ready. <u>Could you take a look by Thursday</u>? <u>I'm handing them over</u> on Friday.",
+Shorter:"Hi Dana, <u>boards are ready</u>. <u>Could you look by Thursday</u>?",Casual:"<u>Hey</u> Dana, <u>boards are done!</u> <u>Can you take a look before Thursday?</u> <u>They go out</u> on Friday."};
+const draft=$('#draft'),bar=$('#bar'),thread=$('#thread'),aaBtn=(go,label)=>`<button class="aab${go?' go':''}" data-do="fix" aria-label="${label||'Fix with Mondaay'}">${icon('aa','0 0 236 104')}</button>`;
+let touched=false,run=0,sent=null;
+const show=async(kind)=>{const my=++run;draft.classList.add('dim');bar.innerHTML=`<span>Writing</span><span class="aab writes" aria-hidden="true"><svg viewBox="0 0 236 104">${$('#aa').innerHTML}</svg></span>`;await wait(1500);if(my!==run)return;
+draft.innerHTML=V[kind];draft.classList.remove('dim');
+bar.innerHTML=`<div class="pill"><span class="ava"></span><em>Change anything</em>${['Shorter','Casual'].map(c=>`<button class="chip" data-do="${c}" aria-pressed="${c===kind}">${c}</button>`).join('')}<button class="round undo" data-do="undo" aria-label="Undo, bring my text back">${icon('undo')}</button><button class="round ok" data-do="keep" aria-label="Keep this text">${icon('check')}</button></div>`;write($('.pill .ava'),'D')};
+const start=()=>{run++;sent?.remove();sent=null;draft.textContent=rough;draft.classList.remove('dim');bar.innerHTML=`<span>Press ${$("nav+main .ia").outerHTML}</span>${aaBtn(true)}`};
+bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;touched=true;const d=b.dataset.do||'fix';
+if(V[d])show(d);else if(d==='undo'||d==='again')start();
+else if(d==='keep'){draft.textContent=draft.textContent;bar.innerHTML=`<span>Now it is your turn</span>${aaBtn()}<button class="round on" data-do="send" aria-label="Send the message">${icon('up')}</button>`}
+else if(d==='send'){sent=document.createElement('p');sent.className='bub me';sent.textContent=draft.textContent;thread.append(sent);draft.innerHTML='<span class="quiet">Message Dana</span>';bar.innerHTML='<span>Sent by you</span><button class="chip" data-do="again">Try again</button>'}});
+if(!calm.matches)setTimeout(()=>{if(!touched&&scrollY<400)show('fix')},2600);
+
+/* Change anything */
+const C=[['Shorter','shorter please',"Can't make Thursday. Notes after?"],['Warmer','a bit warmer',"I'm sorry, I can't make it on Thursday. I'd love to hear how it goes. Could you send me the notes after?"],['For a client','he is a client, more careful',"Unfortunately, I can't join on Thursday. Could you please share the notes afterwards?"],['In Russian','say it in russian',"В четверг не получится. Пришлёшь потом заметки?"],['Offer another day','offer friday instead',"I can't join on Thursday. Could we do Friday instead?"]];
+const asks=$('#asks'),out=$('#out');asks.innerHTML=C.map((c,i)=>`<button class="chip" data-i="${i}" aria-pressed="false">${c[0]}</button>`).join('');
+let turn=0;asks.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const my=++turn,c=C[b.dataset.i],a=$('.typed .aab');all('button',asks).forEach(x=>x.setAttribute('aria-pressed',x===b));$('#ask').textContent=c[1];out.style.opacity=.35;a.classList.add('writes');a.innerHTML=`<svg viewBox="0 0 236 104">${$('#aa').innerHTML}</svg>`;await wait(1100);if(my!==turn)return;out.textContent=c[2];out.lang=c[0]==='In Russian'?'ru':'en';out.style.opacity=1;a.classList.remove('writes')});
+
+/* One fact at a time */
+$('#fact').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#fact').innerHTML=`<p class="q">${b.id==='yes'?'Kept on Dana\'s page':'Left out'}</p><p>${b.id==='yes'?'Likes the question first':'It will not come up again.'}</p>`});
+
+/* How far back */
+const D=[['Just this screen','A good reply, and what they mean','Nothing'],['About a month back','Tone, relationship, what is open now','A short page, once you say yes'],['The whole chat','The full story: promises, plans, what to avoid','A full page, once you say yes']],strip=$('#strip');
+strip.innerHTML=Array.from({length:22},(_,i)=>{const me=[2,3,7,8,12,15,16,20].includes(i),w=34+(i*37)%46;return `<i style="width:${w}%;${me?'margin-left:auto':''}"></i>`}).join('');
+const depth=n=>{all('#seg button').forEach((b,i)=>b.setAttribute('aria-pressed',i===n));all('dd',$('#depth')).forEach((d,i)=>d.textContent=D[n][i]);all('i',strip).forEach((b,i)=>b.classList.toggle('on',i>=22-[4,11,22][n]))};
+depth(1);all('#seg button').forEach((b,i)=>b.addEventListener('click',()=>depth(i)));
+
+/* The hello */
+$('#auto').addEventListener('click',()=>{$('#auto').hidden=true;const g=$('#big');if(!calm.matches){g.classList.add('draw');g.firstElementChild.style.animationDuration='1.6s'}});
+
+/* Phone keys */
+$('#kb').innerHTML=['qwertyuiop','asdfghjkl','zxcvbnm'].map(r=>`<div>${[...r].map(k=>`<i>${k}</i>`).join('')}</div>`).join('')+`<div><i class="k">${icon('aa','0 0 236 104')}</i><i class="sp">space</i><i class="w">return</i></div><b></b>`;
+
+/* Side list and the closing line */
+const steps=all('.steps a'),seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)steps.forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-35% 0px -55% 0px'});all('.cards article').forEach(a=>seen.observe(a));
+const tail=$('#tail'),ends=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){tail.classList.add('draw');ends.disconnect()}},{threshold:.2});if(!calm.matches)ends.observe(tail);
+
+}
+</script>
+</body>
+</html>
