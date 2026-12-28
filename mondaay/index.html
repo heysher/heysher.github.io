@@ -363,6 +363,7 @@ form{flex-wrap:wrap;background:none;padding:0;gap:10px}form input{flex:1 1 100%;
 <details><summary>Can it send messages for me?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>It writes into the field and stops. Pressing Send is always yours.</p></details>
 <details><summary>Which languages does it write in?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>It writes in the language of the chat. English is the one we use and test every day.</p></details>
 <details><summary>Is it safe for very private messages?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>Nothing leaves your Mac until you press the button. Then your draft and the visible part of the chat go to Claude and come back as text. If a chat should never leave your Mac, don't press it there. Soon you will be able to switch it off for a person or an app.</p></details>
+<details><summary>Does this page record me?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>Only if you say yes. We count visits without cookies. If you say yes, a tool called PostHog, with servers in Germany, records how you move and click here, never what you type. This is only about this page, not the app. <button class="again" id="again">Change my answer</button></p></details>
 <details><summary>How much does it cost?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>There is no price yet. Early access comes first.</p></details>
 </div></section>
 
@@ -474,6 +475,22 @@ tabs.forEach((t,i)=>{t.addEventListener('click',()=>open(i));t.addEventListener(
 const tail=$('#tail'),ends=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){tail.classList.add('draw');ends.disconnect()}},{threshold:.2});if(!calm.matches)ends.observe(tail);
 
 }
+</script>
+<!-- Put into the public page by tools/site-build.py, only when site/settings.json has a PostHog project token.
+Counts visits without cookies. Records a visit only after a yes. https://posthog.com/docs/privacy/data-collection -->
+<style>
+.visits{position:fixed;z-index:30;left:20px;bottom:20px;width:min(392px,calc(100vw - 40px));background:var(--paper);color:var(--text);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);padding:20px 22px 22px}.visits[hidden]{display:none}
+.visits b{display:block;font:400 22px/28px var(--serif);letter-spacing:-.024em}.visits p{font-size:16px;line-height:22px;letter-spacing:-.01em;color:var(--quiet);margin:6px 0 16px}.visits div{display:flex;gap:8px}.visits .chip{flex:1;font-weight:500}
+.again{text-decoration:underline;text-decoration-color:var(--pen);text-underline-offset:3px;padding:6px 0}
+</style>
+<section class="visits ph-no-capture" id="visits" aria-label="Recording this visit" hidden><b>OK to record this visit?</b><p>It shows us where the page is unclear. We never see what you type.</p><div><button class="chip" data-ok="yes">Yes, that's fine</button><button class="chip" data-ok="no">No, thanks</button></div></section>
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+{const card=document.getElementById('visits'),quietly=navigator.doNotTrack==='1'||navigator.globalPrivacyControl===true,ask=()=>{card.hidden=false};
+posthog.init('phc_qEYiKKaNVxjAQPogAzQe27DGSDBsEatwSvtniwcKCQ5w',{api_host:'https://eu.i.posthog.com',defaults:'2026-08-30',cookieless_mode:'on_reject',opt_out_capturing_by_default:true,respect_dnt:true,person_profiles:'never',disable_surveys:true,session_recording:{maskAllInputs:true},
+loaded:p=>{if(quietly||p.get_explicit_consent_status()!=='pending')return;let done=0;addEventListener('scroll',()=>{if(!done&&scrollY>innerHeight){done=1;ask()}},{passive:true})}});
+card.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;card.hidden=true;if(b.dataset.ok==='yes')posthog.opt_in_capturing();else posthog.opt_out_capturing()});
+document.getElementById('again').addEventListener('click',ask)}
 </script>
 </body>
 </html>
