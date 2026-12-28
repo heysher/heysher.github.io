@@ -175,7 +175,7 @@ summary svg{flex:none;width:20px;height:20px;transition:transform .25s}details[o
 .end .lead{margin:clamp(26px,3vw,40px) auto 28px;max-width:28em;text-wrap:balance}.mail{font-weight:500;white-space:nowrap;text-underline-offset:3px}
 form{display:flex;gap:6px;max-width:480px;margin:auto;background:#fff;border-radius:99px;padding:6px}form input{flex:1;border:0;background:none;color:#232225;font-size:17px;padding:0 18px;height:54px;border-radius:99px}form input::placeholder{color:#6b6576}
 .bird{position:absolute;right:2.4%;bottom:0;width:min(25%,370px);aspect-ratio:2000/1705}.bird>*{position:absolute;inset:0;width:100%;height:100%}.tail{position:relative}
-#said{min-height:26px;margin-top:16px;font-size:16px}.tail{display:block;width:100%;height:auto;margin-top:clamp(20px,3vw,40px);margin-bottom:-3.4%}
+#said{min-height:26px;margin-top:16px;font-size:16px}#list[hidden]{display:none}#said.in{display:grid;place-items:center;min-height:66px;margin:0 auto 42px;max-width:22em;font-weight:500;font-size:20px;line-height:28px;text-wrap:balance}.fine{font-size:15px;line-height:20px;letter-spacing:-.01em;margin-top:6px}.tail{display:block;width:100%;height:auto;margin-top:clamp(20px,3vw,40px);margin-bottom:-3.4%}
 .draw path{stroke-dasharray:1;animation:draw 3.2s cubic-bezier(.65,0,.35,1) both}@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 footer{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;padding-block:26px;font-size:16px}footer .word{width:112px;margin-right:auto}footer a{text-decoration:none;padding:10px 0}
 footer p{color:var(--quiet);font-size:15px;line-height:22px;letter-spacing:-.01em;text-wrap:balance}footer p a{text-decoration:underline;text-decoration-color:var(--pen);text-underline-offset:3px;padding:0}
@@ -252,7 +252,7 @@ form{flex-wrap:wrap;background:none;padding:0;gap:10px}form input{flex:1 1 100%;
 <a class="word" href="#top" aria-label="Mondaay" style="--aa:var(--pen)"><svg viewBox="46.6 -774 4349.7 1014" aria-hidden="true"><use href="#word"/></svg></a>
 <div class="links"><a class="l" href="#how">How it helps</a><a class="l" href="#where">Where it works</a><a class="l" href="#privacy">Privacy</a><a class="l" href="#soon">What's next</a></div>
 <div class="acts"><button class="mode" id="mode" aria-pressed="false" aria-label="Night mode"><svg class="moon" viewBox="0 0 50 50" aria-hidden="true"><use href="#moon"/></svg><svg class="sun" viewBox="0 0 50 50" aria-hidden="true"><use href="#sun"/></svg></button>
-<a class="btn" href="#join">Early access</a></div>
+<a class="btn" href="#join">Get early access</a></div>
 </nav>
 
 <main id="top">
@@ -260,7 +260,7 @@ form{flex-wrap:wrap;background:none;padding:0;gap:10px}form input{flex:1 1 100%;
 <div class="say">
 <h1 aria-label="Still sounds like you">Still sounds like <svg class="you" viewBox="-5 -5 180 99" aria-hidden="true"><path class="p" stroke-width="7.8" d="M6.9,2.8C1.5,23.3 3.4,47.1 18.5,46.5C32.6,46 39.4,22.3 43.7,1.7C39.9,27.7 33.2,61.1 18.3,79.5C8.4,91.3 -4.9,84.9 1.8,71.9C9.8,57.9 39.4,53.6 54.8,40.6C60.7,35.2 60.3,28.7 61.6,22.3C64.9,6.1 77.7,-2.6 88.1,.7C75.5,-2.6 63.6,8.2 61.3,24.4C59.2,39.5 68.1,47.6 78.9,47.1C93,46.5 100.8,34.1 101.2,20.1C101.9,8.2 96.8,.1 87,.7C94.7,9.8 108.7,9.8 119.2,2.8C112.7,23.3 110.2,47.1 124.3,46.5C138.4,46 146.2,23.3 150.5,2.3C145.1,23.3 142.6,47.1 154.5,46.5C161,46.5 165.3,41.7 169.8,34.7"/></svg></h1>
 <p class="lead">Write it rough, or just a word or two. Mondaay turns it into a message that sounds like you, right in the chat.</p>
-<a class="btn" href="#join">Early access</a>
+<a class="btn" href="#join">Get early access</a>
 <small>For Mac. iPhone is coming soon.</small>
 </div>
 <div class="stage">
@@ -364,12 +364,14 @@ form{flex-wrap:wrap;background:none;padding:0;gap:10px}form input{flex:1 1 100%;
 <details><summary>Which languages does it write in?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>It writes in the language of the chat. English is the one we use and test every day.</p></details>
 <details><summary>Is it safe for very private messages?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>Nothing leaves your Mac until you press the button. Then your draft and the visible part of the chat go to Claude and come back as text. If a chat should never leave your Mac, don't press it there. Soon you will be able to switch it off for a person or an app.</p></details>
 <details><summary>Does this page record me?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>Only if you say yes. We count visits without cookies. If you say yes, a tool called PostHog, with servers in Germany, records how you move and click here, never what you type. This is only about this page, not the app. <button class="again" id="again">Change my answer</button></p></details>
-<details><summary>How much does it cost?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>There is no price yet. Early access comes first.</p></details>
+<details><summary>How much does it cost?<svg aria-hidden="true"><use href="#plus"/></svg></summary><p>There is no price yet. Early access comes first, and people on the list will hear about it before anyone else.</p></details>
 </div></section>
 
 <section class="end" id="join"><div class="wrap">
 <h2 aria-label="See you on Mondaay">See you on <svg viewBox="46.6 -774 4349.7 1014" aria-hidden="true"><use href="#word"/></svg></h2>
-<p class="lead" style="margin-bottom:clamp(40px,11vw,170px)">Early access opens soon. Want to be early? Write to <a class="mail" href="mailto:say@heysher.com">say@heysher.com</a>.</p></div>
+<p class="lead">Leave your email, and we will write when there is a place for you.</p>
+<form id="list" novalidate><input id="email" type="email" name="email" autocomplete="email" placeholder="you@example.com" aria-label="Your email" required><button class="btn dark">Get early access</button></form>
+<p id="said" role="status"></p><p class="fine">Only for early access. To leave the list, write to <a class="mail" href="mailto:say@heysher.com">say@heysher.com</a>.</p></div>
 <div class="bird" aria-hidden="true"><svg viewBox="0 0 2000 1705"><path fill="#fff" d="M1129 52 L1243 52 L1319 76 L1543 219 L1614 333 L1757 476 L1890 662 L1933 810 L1943 981 L1943 1205 L1914 1381 L1824 1590 L1719 1738 L705 1738 L71 1738 L52 1719 L52 1667 L210 1429 L219 1319 L752 852 L1024 690 L1033 648 L957 581 L910 595 L824 671 L757 667 L743 529 L829 352 L829 233 L857 167 L948 95 L1129 52 Z"/></svg><img src="photos/pigeon-cut.webp" alt=""></div>
 <svg class="tail" id="tail" viewBox="0 0 1440 170" aria-hidden="true"><path class="p" stroke-width="11" data-aa="10" transform="translate(-34 6) scale(1.36)" pathLength="1"/></svg>
 </section>
@@ -474,6 +476,9 @@ tabs.forEach((t,i)=>{t.addEventListener('click',()=>open(i));t.addEventListener(
 /* The closing line */
 const tail=$('#tail'),ends=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){tail.classList.add('draw');ends.disconnect()}},{threshold:.2});if(!calm.matches)ends.observe(tail);
 
+/* The list: the address goes to a Google Form. Google does not answer other pages, so only a lost connection can be noticed here. */
+$('#list').addEventListener('submit',async e=>{e.preventDefault();const m=$('#email'),s=$('#said'),b=$('#list .btn'),v=m.value.trim();if(!v||!m.checkValidity()){s.textContent='Please check the email address.';m.focus();return}
+b.disabled=true;s.textContent='One moment';try{await fetch('https://docs.google.com/forms/d/e/1FAIpQLScPSwRZaddQGkv5_Dggja6pAKwgS5I7I0sqrUqTx2RXqxebcw/formResponse',{method:'POST',mode:'no-cors',body:new URLSearchParams({'entry.52656494':v})});$('#list').hidden=true;s.className='in';s.textContent='You are on the list. Thank you!'}catch{s.textContent='That did not work. Please write to say@heysher.com.'}b.disabled=false});
 }
 </script>
 <!-- Put into the public page by tools/site-build.py, only when site/settings.json has a PostHog project token.
