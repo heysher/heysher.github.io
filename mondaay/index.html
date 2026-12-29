@@ -20,7 +20,7 @@
 --bg:light-dark(#fff,#121113);--paper:light-dark(#fff,#212023);--page:light-dark(#f8f0e4,#1a191c);--text:light-dark(#232225,#f3f1f6);--quiet:light-dark(#6b6576,#a9a3b3);
 --line:light-dark(#e6e3ec,#38373a);--field:light-dark(#f4f2f8,#302f32);--tile:light-dark(#f7f6f9,#2b2a2d);--picked:light-dark(#fff,#4a494d);
 --soft:light-dark(#ece3fd,#3e374a);--onsoft:light-dark(#3b2569,#dccbfd);--pen:light-dark(#8a50db,#c3a2fb);
---lilac:#c3a2fb;--onlilac:#3b2569;--ink:#232225;--dusk:light-dark(#232225,#473a68);--sand:light-dark(#f4e8d7,#2b2721);--marigold:#f3b539;--stroke:light-dark(#232225,#7b679d);--hush:light-dark(#a98ae0,#7b679d);--bar:light-dark(#fff,#2e2d31);--linkedin:light-dark(#0a66c2,#6cb2ff);--teams:light-dark(#6264a7,#9a9cf0);--knob:light-dark(#f4f2f8,#444348);
+--lilac:#c3a2fb;--onlilac:#3b2569;--ink:#232225;--dusk:light-dark(#232225,#473a68);--sand:light-dark(#f8f0e4,#2b2721);--marigold:#f3b539;--stroke:light-dark(#232225,#7b679d);--hush:light-dark(#a98ae0,#7b679d);--bar:light-dark(#fff,#2e2d31);--linkedin:light-dark(#0a66c2,#6cb2ff);--teams:light-dark(#6264a7,#9a9cf0);--knob:light-dark(#f4f2f8,#444348);
 --serif:Bitter,"Roboto Slab",Rockwell,Georgia,serif;--sans:Geist,"Helvetica Neue",Arial,sans-serif;
 --shadow:0 1px 2px #2a1f4714,0 18px 48px #2a1f4726;--in:max(20px,calc((100% - 1240px)/2))}
 :root[data-look=night]{color-scheme:dark}
@@ -72,7 +72,7 @@ h1 .you{display:inline-block;width:1.89em;height:1.04em;vertical-align:-.49em;ma
 u{text-decoration-color:var(--pen);text-decoration-thickness:1.5px;text-underline-offset:5px;text-decoration-skip-ink:none}
 .row{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-height:48px}.row>span:first-child{margin-right:auto;font-size:15px;color:var(--quiet)}
 .ia{display:inline-block;width:1.62em;height:.77em;vertical-align:-.075em;margin:0 .06em}
-.aab{position:relative;display:grid;place-items:center;width:62px;height:44px;border-radius:99px;background:var(--lilac);color:#120d1a;overflow:hidden}.aab svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}.aab .icon{inset:auto;width:26px;height:26px;overflow:visible}.ghostline{opacity:.18}
+.aab{flex:none;position:relative;display:grid;place-items:center;width:67px;height:44px;border-radius:99px;background:var(--lilac);color:#120d1a;overflow:hidden}.aab svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}.aab .icon{inset:auto;width:26px;height:26px;overflow:visible}.ghostline{opacity:.18}
 .aab.go{animation:nudge 1.6s ease-in-out infinite}@keyframes nudge{50%{box-shadow:0 0 0 7px #c3a2fb4d}}
 .round{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--field);color:var(--quiet)}.round svg{width:18px}.round.on{background:var(--text);color:var(--bg)}
 .pill{display:flex;align-items:center;gap:6px;width:100%;padding:4px;border:1px solid var(--line);border-radius:99px;background:var(--paper);box-shadow:0 6px 20px #2a1f471f}
@@ -213,6 +213,7 @@ body{font-size:16px}.w{display:none}.tabs .m{display:inline}.tabs{display:flex}.
 .machine ul{grid-template-columns:minmax(0,1fr);gap:10px;text-align:left}.machine li{grid-template-columns:auto 1fr;align-items:center;justify-items:start;gap:16px}.machine li span{width:56px;height:56px;border-radius:19px;position:relative}.machine .wires{display:none}.machine .boss{justify-self:start;margin-bottom:22px}.machine li{position:relative}.machine li u{display:block;position:absolute;left:27px;top:-10px;width:2.5px;height:10px;background:var(--lilac)}.machine li:first-child u{top:-22px;height:22px}.machine li svg{width:29px;height:29px}.machine .us svg{width:38px;height:17px}
 .bird{width:150px;right:-6px}.end .tail{margin-top:92px}
 form{flex-wrap:wrap;background:none;padding:0;gap:10px}form input{flex:1 1 100%;background:#fff;text-align:center}form .btn{width:100%}.s .pic{min-height:0}.s .gold{min-height:560px}}
+@media(max-width:374px){.stage{padding-left:12px;padding-right:12px}}@media(max-width:410px){#bar{gap:8px}#bar .say2{gap:5px}#bar .say2 .chip{padding:0 10px}}@media(max-width:350px){#bar .say2 .chip:nth-child(3){display:none}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
@@ -305,16 +306,16 @@ form{flex-wrap:wrap;background:none;padding:0;gap:10px}form input{flex:1 1 100%;
 <div class="box"><b class="tag">Your message, not sent yet</b><p id="out" aria-live="polite">I can't join on Thursday. Could you send me the notes after?</p></div></div>
 <div class="card tool"><div class="tname"><svg class="w1" viewBox="46.6 -774 4349.7 1014" role="img" aria-label="Mondaay" style="--aa:var(--pen)"><use href="#word"/></svg><div class="try"><span>Press one and watch your message</span><svg viewBox="0 0 60 44" aria-hidden="true"><use href="#arrow"/></svg></div></div>
 <div id="asks" role="group" aria-label="Changes to try"></div>
-<div class="typed"><span id="ask" class="quiet">Or type any change</span><span class="aab" aria-hidden="true"><svg viewBox="-46.5 -58.9 310 214.6" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#aat"/></svg></span></div></div></div>
+<div class="typed"><span id="ask" class="quiet">Or type any change</span><span class="aab" aria-hidden="true"><svg viewBox="-67.1 -58.9 328.2 214.6" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#aat"/></svg></span></div></div></div>
 </section>
 
 <section class="wrap feat" id="where">
 <div class="top"><h2>One button on every message field</h2><p class="lead">You are running ten minutes late. Same news in every chat, different words.</p></div>
 <div class="pic apps"><div class="photo" aria-hidden="true"><img class="whole" src="photos/woman-desk.webp" alt=""><svg class="penline" viewBox="0 0 1240 640" preserveAspectRatio="xMidYMid slice"><path class="p" stroke-width="10" data-aa="7" transform="translate(-150 -40) scale(4.5)"/></svg><img class="cut" src="photos/woman-desk-cut.webp" alt=""></div>
-<div class="rows"><div class="app"><div class="from"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#l-slack"/></svg><b>Slack</b><small>Your team</small></div><p>running 10 min late, start without me</p><span class="aab" aria-hidden="true"><svg viewBox="-46.5 -58.9 310 214.6" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#aat"/></svg></span></div>
-<div class="app"><div class="from"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#l-teams"/></svg><b>Teams</b><small>A client</small></div><p>Hi Maria, I'm running 10 minutes late. Please start without me.</p><span class="aab" aria-hidden="true"><svg viewBox="-46.5 -58.9 310 214.6" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#aat"/></svg></span></div>
-<div class="app"><div class="from"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#l-telegram"/></svg><b>Telegram</b><small>A close friend</small></div><p>10 min late<br>order for me</p><span class="aab" aria-hidden="true"><svg viewBox="-46.5 -58.9 310 214.6" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#aat"/></svg></span></div>
-<div class="app"><div class="from"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#l-whatsapp"/></svg><b>WhatsApp</b><small>Family</small></div><p>Late again, sorry! Save me a seat ❤️</p><span class="aab" aria-hidden="true"><svg viewBox="-46.5 -58.9 310 214.6" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#aat"/></svg></span></div></div></div>
+<div class="rows"><div class="app"><div class="from"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#l-slack"/></svg><b>Slack</b><small>Your team</small></div><p>running 10 min late, start without me</p><span class="aab" aria-hidden="true"><svg viewBox="-67.1 -58.9 328.2 214.6" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#aat"/></svg></span></div>
+<div class="app"><div class="from"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#l-teams"/></svg><b>Teams</b><small>A client</small></div><p>Hi Maria, I'm running 10 minutes late. Please start without me.</p><span class="aab" aria-hidden="true"><svg viewBox="-67.1 -58.9 328.2 214.6" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#aat"/></svg></span></div>
+<div class="app"><div class="from"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#l-telegram"/></svg><b>Telegram</b><small>A close friend</small></div><p>10 min late<br>order for me</p><span class="aab" aria-hidden="true"><svg viewBox="-67.1 -58.9 328.2 214.6" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#aat"/></svg></span></div>
+<div class="app"><div class="from"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#l-whatsapp"/></svg><b>WhatsApp</b><small>Family</small></div><p>Late again, sorry! Save me a seat ❤️</p><span class="aab" aria-hidden="true"><svg viewBox="-67.1 -58.9 328.2 214.6" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#aat"/></svg></span></div></div></div>
 </section>
 
 <section class="wrap feat" id="people">
@@ -326,7 +327,7 @@ form{flex-wrap:wrap;background:none;padding:0;gap:10px}form input{flex:1 1 100%;
 
 <section class="wrap priv" id="privacy">
 <div class="top"><h2>It minds its own business</h2><p class="lead">Some messages are nobody else's. So here is what happens when you press <svg class="ia" viewBox="0 0 236 112" role="img" aria-label="aa"><use href="#aa"/></svg>, and what never does.</p></div>
-<ol class="flow"><li><span class="aab" aria-hidden="true"><svg viewBox="-46.5 -58.9 310 214.6" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#aat"/></svg></span><h3>You press</h3><p>Only then Mondaay looks at your draft and the part of the chat on your screen.</p></li><li><svg aria-hidden="true"><use href="#i-talk"/></svg><h3>Claude writes</h3><p>That text goes to Claude, the AI that does the writing, over an encrypted connection.</p></li><li><svg aria-hidden="true"><use href="#i-paste2"/></svg><h3>It comes back</h3><p>The new text lands in your field. The picture of your window is thrown away.</p></li></ol>
+<ol class="flow"><li><span class="aab" aria-hidden="true"><svg viewBox="-67.1 -58.9 328.2 214.6" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#aat"/></svg></span><h3>You press</h3><p>Only then Mondaay looks at your draft and the part of the chat on your screen.</p></li><li><svg aria-hidden="true"><use href="#i-talk"/></svg><h3>Claude writes</h3><p>That text goes to Claude, the AI that does the writing, over an encrypted connection.</p></li><li><svg aria-hidden="true"><use href="#i-paste2"/></svg><h3>It comes back</h3><p>The new text lands in your field. The picture of your window is thrown away.</p></li></ol>
 <ul>
 <li><svg aria-hidden="true"><use href="#i-log"/></svg><h3>Nothing of yours is with us</h3><p>There is no Mondaay account and no Mondaay server. People pages are plain files on your Mac that you can open, edit or delete. The log of requests lasts 30 days.</p></li>
 <li><svg aria-hidden="true"><use href="#i-send"/></svg><h3>Send stays yours</h3><p>Mondaay writes into the field and stops there. No message goes out without you.</p></li>
@@ -402,7 +403,7 @@ const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,span=(u,a,b)=>{let v=u*(1-JT.r
 const line=(d,box,w,cls,ghost)=>{const g=document.createElementNS(NS,'svg');g.setAttribute('viewBox',box);g.setAttribute('aria-hidden','true');if(cls)g.setAttribute('class',cls);else g.setAttribute('preserveAspectRatio','xMidYMid slice');g.innerHTML=(ghost?`<path class="p ghostline" stroke-width="${w}" d="${d}"/>`:'')+`<path class="p" stroke-width="${w}" pathLength="1" d="${d}"/>`;const q=g.lastElementChild;g.cut=(a,b,o=1)=>{q.style.strokeDasharray=(b-a)+' 3';q.style.strokeDashoffset=-a;q.style.opacity=b-a<=0?0:o};return g};
 const over=(ms,f)=>new Promise(res=>{if(calm.matches){f(1);return res()}const t0=performance.now();(function k(t){const x=Math.min(1,Math.max(0,(t-t0)/ms));f(x);x<1?requestAnimationFrame(k):res()})(t0)});
 const aaWrite=(g,ms=1200)=>over(ms,x=>g.cut(0,span(ease(x),1,2),Math.min(1,x*ms/160))),aaLeave=(g,ms=900)=>over(ms,x=>g.cut(span(ease(x),0,1),1,Math.min(1,(1-x)*ms/160)));
-const aaLine=()=>line(THROUGH,'-46.5 -58.9 310 214.6',17,'',1);
+const aaLine=()=>line(THROUGH,'-67.1 -58.9 328.2 214.6',17,'',1);
 /* on a button: works until told to stop, ends on a full aa */
 const work=async(b,on)=>{const g=aaLine();b.replaceChildren(g);while(b.isConnected){await aaWrite(g);await wait(450);if(!on()||calm.matches)break;await aaLeave(g);await wait(250)}};
 /* the aa leaves, the same pen writes a check, then the aa is back */
@@ -424,7 +425,7 @@ say:["yes, but can we do 3 instead of 2?","can't do thursday, friday at 2 instea
 const demo=$('#demo'),draft=$('#draft'),bar=$('#bar'),thread=$('#thread'),knows=$('#knows'),ghost=$('#ghost'),st={p:0,w:0,at:'turn'};let run=0,touched=false,seen=true;
 const bub=(t,me)=>`<div class="msg${me?' mine':''}"><p class="bub${me?' me':''}">${t}</p></div>`;
 const chat=()=>{const c=P[st.p];all('#tos .to').forEach((b,i)=>b.setAttribute('aria-pressed',i===st.p));thread.innerHTML=c.old.map(m=>/^[A-Z][a-z]+$/.test(m[0])?`<small>${m[0]}</small>`:bub(m[0],m[1])).join('')+bub(c.last)};
-const field=()=>{const c=P[st.p],aa=(on,cls='')=>`<button class="aab ${cls}" data-do="aa"${on?'':' disabled'} aria-label="Write it with Mondaay"><svg viewBox="-46.5 -58.9 310 214.6" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#aat"/></svg></button>`,chips=words.map((w,i)=>`<button class="chip" data-w="${i}" aria-pressed="${st.at==='typed'&&i===st.w}">${w}</button>`).join('');
+const field=()=>{const c=P[st.p],aa=(on,cls='')=>`<button class="aab ${cls}" data-do="aa"${on?'':' disabled'} aria-label="Write it with Mondaay"><svg viewBox="-67.1 -58.9 328.2 214.6" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#aat"/></svg></button>`,chips=words.map((w,i)=>`<button class="chip" data-w="${i}" aria-pressed="${st.at==='typed'&&i===st.w}">${w}</button>`).join('');
 draft.className=st.at==='writing'?'dim':'';knows.innerHTML=st.at==='done'||st.at==='sent'?c.knows.map(k=>`<li>${icon('check')}${k}</li>`).join(''):'';
 draft.innerHTML=st.at==='turn'?`<span class="quiet">Message ${c.n}</span>`:st.at==='done'?c.say[st.w]:st.at==='sent'?`<span class="quiet">Message ${c.n}</span>`:words[st.w];
 bar.innerHTML=st.at==='done'?`<span>Not sent yet</span><button class="round" data-do="undo" aria-label="Undo, bring my words back">${icon('undo')}</button><button class="round on" data-do="send" aria-label="Send the message">${icon('up')}</button>`
